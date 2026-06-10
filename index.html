@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI协作课程 - 学习成果展示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+            background-color: #F5F8FA;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #1E90FF 0%, #00BFFF 100%);
+            color: white;
+            padding: 1rem 5%;
+            box-shadow: 0 4px 15px rgba(30, 144, 255, 0.3);
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        nav a.active {
+            background: rgba(255, 255, 255, 0.3);
+            font-weight: bold;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 4px 0;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-6px, 6px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-6px, -6px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 5% 40px;
+        }
+
+        section {
+            margin-bottom: 50px;
+        }
+
+        section h2 {
+            color: #1E90FF;
+            border-bottom: 3px solid #1E90FF;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        #profile {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1E90FF 0%, #00BFFF 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .profile-info h1 {
+            color: #1E90FF;
+            margin-bottom: 10px;
+        }
+
+        .profile-info p {
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(30, 144, 255, 0.15);
+        }
+
+        .course-card h3 {
+            color: #1E90FF;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .course-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .course-status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .status-completed {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .status-progress {
+            background: #FFF3E0;
+            color: #EF6C00;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .achievement-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .achievement-img {
+            height: 180px;
+            background: linear-gradient(135deg, #1E90FF 0%, #00BFFF 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .achievement-content {
+            padding: 20px;
+        }
+
+        .achievement-content h3 {
+            color: #1E90FF;
+            margin-bottom: 10px;
+        }
+
+        .achievement-content p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tech-tag {
+            background: #E3F2FD;
+            color: #1E90FF;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, #1E90FF 0%, #00BFFF 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 15px rgba(30, 144, 255, 0.3);
+        }
+
+        .skill-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(30, 144, 255, 0.4);
+            background: white;
+            color: #1E90FF;
+            border-color: #1E90FF;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        section:nth-child(2) { animation-delay: 0.1s; }
+        section:nth-child(3) { animation-delay: 0.2s; }
+        section:nth-child(4) { animation-delay: 0.3s; }
+        section:nth-child(5) { animation-delay: 0.4s; }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                flex-direction: column;
+                background: linear-gradient(135deg, #1E90FF 0%, #00BFFF 100%);
+                padding: 20px;
+                gap: 1rem;
+                transition: left 0.3s ease;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            }
+
+            nav ul.active {
+                left: 0;
+            }
+
+            nav ul li {
+                text-align: center;
+            }
+
+            nav a {
+                display: block;
+                padding: 12px;
+                border-radius: 10px;
+            }
+
+            #profile {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .avatar {
+                margin-bottom: 20px;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">AI协作课程</div>
+        <ul id="nav-links">
+            <li><a href="#profile">个人信息</a></li>
+            <li><a href="#courses">课程列表</a></li>
+            <li><a href="#achievements">学习成果</a></li>
+            <li><a href="#skills">技能标签</a></li>
+        </ul>
+        <div class="menu-toggle" id="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section id="profile">
+            <div class="avatar">李</div>
+            <div class="profile-info">
+                <h1>李思琪</h1>
+                <p><strong>学号：</strong>20260612</p>
+                <p><strong>专业：</strong>人工智能（拔尖人才班）</p>
+                <p><strong>班级：</strong>人工智能1班</p>
+                <p><strong>邮箱：</strong>li_siqi@university.edu.cn</p>
+                <p><strong>简介：</strong>专注于自然语言处理与知识图谱研究，曾参与国家级大学生创新项目，在NLP领域发表会议论文1篇。热爱开源社区，GitHub累计贡献超500次。</p>
+            </div>
+        </section>
+
+        <section id="courses">
+            <h2>📚 课程列表</h2>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <h3>人工智能导论</h3>
+                    <p><strong>授课教师：</strong>王明华教授<br><strong>成绩：</strong>95分<br><br>课程涵盖AI基础概念、发展历程、核心技术方向，期末项目获得优秀评级。</p>
+                    <span class="course-status status-completed">已完成</span>
+                </div>
+                <div class="course-card">
+                    <h3>机器学习原理与实践</h3>
+                    <p><strong>授课教师：</strong>李雪梅副教授<br><strong>成绩：</strong>92分<br><br>系统学习监督学习、无监督学习算法，完成多个实战项目，包括房价预测、客户分群等。</p>
+                    <span class="course-status status-completed">已完成</span>
+                </div>
+                <div class="course-card">
+                    <h3>深度学习与神经网络</h3>
+                    <p><strong>授课教师：</strong>张伟教授<br><strong>进度：</strong>70%<br><br>深入学习CNN、RNN、Transformer等架构，使用PyTorch完成图像分类和文本生成项目。</p>
+                    <span class="course-status status-progress">学习中</span>
+                </div>
+                <div class="course-card">
+                    <h3>AI协作与敏捷开发</h3>
+                    <p><strong>授课教师：</strong>陈建国讲师<br><strong>进度：</strong>45%<br><br>学习Scrum方法论、团队协作工具，参与团队项目开发，提升沟通协作能力。</p>
+                    <span class="course-status status-progress">学习中</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="achievements">
+            <h2>🏆 学习成果</h2>
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <div class="achievement-img">🤖</div>
+                    <div class="achievement-content">
+                        <h3>智能医疗问答助手</h3>
+                        <p>基于BERT的医疗问答系统，能够准确回答常见疾病咨询，覆盖内科、外科等多个科室，用户满意度达92%。</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">PyTorch</span>
+                            <span class="tech-tag">BERT</span>
+                            <span class="tech-tag">FastAPI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-img">📊</div>
+                    <div class="achievement-content">
+                        <h3>校园能耗监测平台</h3>
+                        <p>集成IoT数据采集与AI预测模型，实现校园能耗实时监控与异常预警，帮助学校节省能耗约15%。</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Vue.js</span>
+                            <span class="tech-tag">ECharts</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">TensorFlow</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-img">🎯</div>
+                    <div class="achievement-content">
+                        <h3>论文抄袭检测系统</h3>
+                        <p>基于Siamese网络的文本相似度检测系统，支持中英文论文对比，准确率达96.8%，已被校图书馆采用。</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">PyTorch</span>
+                            <span class="tech-tag">Siamese</span>
+                            <span class="tech-tag">Word2Vec</span>
+                            <span class="tech-tag">Docker</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>💡 技能标签</h2>
+            <div class="skills-container">
+                <div class="skill-item">Python编程</div>
+                <div class="skill-item">自然语言处理</div>
+                <div class="skill-item">深度学习</div>
+                <div class="skill-item">PyTorch/TensorFlow</div>
+                <div class="skill-item">数据挖掘</div>
+                <div class="skill-item">Git协作开发</div>
+                <div class="skill-item">Web开发</div>
+                <div class="skill-item">数据库设计</div>
+                <div class="skill-item">Docker部署</div>
+                <div class="skill-item">敏捷开发</div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2024 AI协作课程学习成果展示 | 联系邮箱：li_siqi@university.edu.cn | GitHub: @siqi-lee</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('nav a');
+            const sections = document.querySelectorAll('section');
+            const menuToggle = document.getElementById('menu-toggle');
+            const navLinksList = document.getElementById('nav-links');
+
+            menuToggle.addEventListener('click', function() {
+                menuToggle.classList.toggle('active');
+                navLinksList.classList.toggle('active');
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                    menuToggle.classList.remove('active');
+                    navLinksList.classList.remove('active');
+                });
+            });
+
+            window.addEventListener('scroll', function() {
+                let currentSection = '';
+                const scrollPosition = window.scrollY + 150;
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${currentSection}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            window.dispatchEvent(new Event('scroll'));
+        });
+    </script>
+</body>
+</html>
